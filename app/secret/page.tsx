@@ -1,6 +1,9 @@
 import HeartbeatIcon from "@components/Icons/Heartbeat";
 import PersonIcon from "@components/Icons/Person";
 import { headers } from "next/headers";
+import { Suspense } from "react";
+
+import Loading from "../loading";
 
 import type { Metadata } from "next";
 
@@ -28,11 +31,11 @@ async function getClientInfo() {
   return { ips, userAgent };
 }
 
-export default async function ClientInfo() {
+async function ClientInfo() {
   const { ips, userAgent } = await getClientInfo();
 
   return (
-    <main className="flex flex-col justify-center items-center py-10 px-10 sm:py-20">
+    <div className="flex flex-col justify-center items-center py-10 px-10 sm:py-20">
       <section className="text-muted">
         <div className="flex flex-col text-center w-full mb-8">
           <h1 className="sm:text-3xl text-2xl font-medium mb-4 text-ink">Client info page</h1>
@@ -65,6 +68,15 @@ export default async function ClientInfo() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
+  );
+}
+
+/** headers() is request-time data, so cacheComponents needs it behind Suspense. */
+export default function SecretPage() {
+  return (
+    <Suspense fallback={<Loading />}>
+      <ClientInfo />
+    </Suspense>
   );
 }

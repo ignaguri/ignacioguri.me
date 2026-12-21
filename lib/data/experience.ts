@@ -4,6 +4,13 @@ export interface Position {
   to: string | null;
 }
 
+export function formatPeriod(from: string, to: string | null): string {
+  if (to === null) {
+    return `${from} — Present`;
+  }
+  return `${from} — ${to}`;
+}
+
 export interface Role {
   id: string;
   company: string;

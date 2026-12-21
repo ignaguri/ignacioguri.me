@@ -1,8 +1,6 @@
 import { publishedApps } from "@lib/data/apps";
 import { experience } from "@lib/data/experience";
-import { profile } from "@lib/data/profile";
-
-const SITE_URL = "https://ignacioguri.me";
+import { profile, SITE_URL } from "@lib/data/profile";
 
 /**
  * Builds the Person schema from profile data rather than repeating facts by
