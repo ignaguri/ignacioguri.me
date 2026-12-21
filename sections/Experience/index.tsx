@@ -2,14 +2,7 @@ import Image from "next/image";
 
 import type { Role } from "@lib/data/experience";
 
-import { experience } from "@lib/data/experience";
-
-function formatPeriod(from: string, to: string | null): string {
-  if (to === null) {
-    return `${from} — Present`;
-  }
-  return `${from} — ${to}`;
-}
+import { experience, formatPeriod } from "@lib/data/experience";
 
 function RoleEntry({ role }: { role: Role }) {
   return (

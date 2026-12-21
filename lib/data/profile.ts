@@ -1,3 +1,5 @@
+export const SITE_URL = "https://ignacioguri.me";
+
 export interface ProfileLocation {
   city: string;
   country: string;
