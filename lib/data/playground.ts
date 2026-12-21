@@ -2,6 +2,14 @@ import type { PlaygroundApp } from "@lib/types";
 
 export const playgroundApps: PlaygroundApp[] = [
   {
+    slug: "beer-garden-rush",
+    title: "Beer-Garden Rush",
+    description:
+      "A little Godot game I made: pour the Maß, carry the tray and keep the guests happy before the band shows up. Keyboard only (click the game first), so better on a laptop.",
+    kind: "embed",
+    href: "https://beer-garden-rush.vercel.app",
+  },
+  {
     slug: "votateneo",
     title: "VotAteneo",
     description:
