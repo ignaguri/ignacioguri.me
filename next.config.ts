@@ -29,7 +29,11 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
+  partialPrefetching: false,
   agentRules: false,
+  experimental: {
+    agentUpgrade: false,
+  },
   async headers() {
     return [
       {
