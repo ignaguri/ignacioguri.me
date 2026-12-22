@@ -37,3 +37,6 @@ yarn-error.log*
 # agent working files: specs and plans stay local
 .superpowers/
 docs/superpowers/
+
+# graft's local graph cache — regenerable, not committed (run `graft build`).
+/graft/
