@@ -69,6 +69,8 @@ export interface PlaygroundApp {
   href: string;
   /** Picture for shared links to its /playground/[slug] page, 1200x630. */
   shareImage?: string;
+  /** Locks the screen to landscape in fullscreen, for canvases that only fit sideways. */
+  isLandscape?: true;
 }
 
 /** An app published on the stores. `category` is schema.org's applicationCategory. */

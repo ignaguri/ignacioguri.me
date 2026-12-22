@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 
 import Breadcrumb from "@components/Breadcrumb";
+import EmbedFrame from "@components/EmbedFrame";
 
 import { playgroundApps } from "@lib/data/playground";
 import { profile, SITE_URL } from "@lib/data/profile";
@@ -79,14 +80,7 @@ export default async function PlaygroundAppPage({ params }: PageProps) {
         </a>
       </div>
 
-      <h1 className="mx-auto w-full max-w-4xl font-display text-xl font-bold">{app.title}</h1>
-
-      <iframe
-        src={app.href}
-        title={app.title}
-        className="h-[75vh] w-full border border-line"
-        sandbox="allow-scripts allow-same-origin allow-forms"
-      />
+      <EmbedFrame src={app.href} title={app.title} isLandscape={app.isLandscape} />
     </div>
   );
 }

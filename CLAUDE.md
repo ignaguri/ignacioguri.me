@@ -28,7 +28,7 @@ app/
   api/hello             # Toy route
   sitemap.ts, robots.ts, opengraph-image.tsx
 proxy.ts                # Real 404s for unknown /playground/:slug
-components/             # Avatar, BentoGrid, BentoTile, Breadcrumb, SkipLink, ThemeToggle, WebMcp*, Icons
+components/             # Avatar, BentoGrid, BentoTile, Breadcrumb, EmbedFrame, SkipLink, ThemeToggle, WebMcp*, Icons
 sections/               # Hero, Experience, Apps, Projects, Footer
 lib/data/               # Hand-written content: profile, experience, apps, projects, playground
 lib/                    # github.ts, projects.ts, playground.ts, jsonLd.ts, llmsTxt.ts, webmcp.ts, theme.ts, stringUtils.ts, types.ts
@@ -40,7 +40,7 @@ Path aliases configured in tsconfig: `@components/*`, `@lib/*`, `@sections/*`, `
 
 ## Key Patterns
 
-- Server Components by default; `"use client"` only for ThemeToggle, WebMcpStatus, WebMcpTools and error.tsx
+- Server Components by default; `"use client"` only for EmbedFrame, ThemeToggle, WebMcpStatus, WebMcpTools and error.tsx
 - Content lives in `lib/data/*`; projects merge GitHub repos (portfolio topic) with overrides and private entries
 - The layout already renders `<main id="main">`; pages must not add another `<main>`
 - Request-time APIs (`headers()`) need a Suspense boundary under `cacheComponents`

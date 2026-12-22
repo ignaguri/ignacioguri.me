@@ -9,6 +9,7 @@ export const playgroundApps: PlaygroundApp[] = [
     kind: "embed",
     href: "https://beer-garden-rush.vercel.app",
     shareImage: "https://beer-garden-rush.vercel.app/share.jpg",
+    isLandscape: true,
   },
   {
     slug: "votateneo",
