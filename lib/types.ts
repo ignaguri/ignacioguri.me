@@ -67,6 +67,8 @@ export interface PlaygroundApp {
    */
   kind: "embed" | "page" | "external";
   href: string;
+  /** Picture for shared links to its /playground/[slug] page, 1200x630. */
+  shareImage?: string;
 }
 
 /** An app published on the stores. `category` is schema.org's applicationCategory. */

@@ -5,7 +5,10 @@ import type { Metadata } from "next";
 import Breadcrumb from "@components/Breadcrumb";
 
 import { playgroundApps } from "@lib/data/playground";
+import { profile, SITE_URL } from "@lib/data/profile";
 import { findEmbedApp, getEmbedSlugs } from "@lib/playground";
+
+const SHARE_IMAGE_SIZE = { width: 1200, height: 630 };
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -23,12 +26,28 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     return { title: "Not found" };
   }
 
-  return {
+  const url = `${SITE_URL}/playground/${app.slug}`;
+  const metadata: Metadata = {
     title: app.title,
     description: app.description,
-    alternates: {
-      canonical: `https://ignacioguri.me/playground/${app.slug}`,
-    },
+    alternates: { canonical: url },
+  };
+
+  // Without a picture of its own, a page shares as the site's card.
+  if (!app.shareImage) {
+    return metadata;
+  }
+
+  const card = {
+    title: app.title,
+    description: app.description,
+    images: [{ url: app.shareImage, ...SHARE_IMAGE_SIZE, alt: app.title }],
+  };
+
+  return {
+    ...metadata,
+    openGraph: { ...card, url, siteName: profile.name, type: "website", locale: "en_US" },
+    twitter: { ...card, card: "summary_large_image" },
   };
 }
 

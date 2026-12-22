@@ -5,9 +5,10 @@ export const playgroundApps: PlaygroundApp[] = [
     slug: "beer-garden-rush",
     title: "Beer-Garden Rush",
     description:
-      "A little Godot game I made: pour the Maß, carry the tray and keep the guests happy before the band shows up. Keyboard only (click the game first), so better on a laptop.",
+      "Pour the Maß, carry the tray and keep the guests happy before the band shows up. A little beer garden game for your browser, on a laptop or a phone.",
     kind: "embed",
     href: "https://beer-garden-rush.vercel.app",
+    shareImage: "https://beer-garden-rush.vercel.app/share.jpg",
   },
   {
     slug: "votateneo",
