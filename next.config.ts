@@ -30,6 +30,15 @@ const nextConfig: NextConfig = {
   experimental: {
     agentUpgrade: false,
   },
+  async redirects() {
+    return [
+      {
+        source: "/playground/beer-garden-rush",
+        destination: "/playground/biergarten-rush",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {
