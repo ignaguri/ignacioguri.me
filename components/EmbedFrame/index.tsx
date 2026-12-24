@@ -96,7 +96,7 @@ export default function EmbedFrame({ src, title, isLandscape }: EmbedFrameProps)
           src={src}
           title={title}
           className="size-full"
-          sandbox="allow-scripts allow-same-origin allow-forms"
+          sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"
         />
         {isOverlay && (
           <button
